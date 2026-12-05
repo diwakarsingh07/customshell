@@ -27,3 +27,9 @@ Log into a Hyprland session. The Super key is usually the Windows key.
 | Super + Q | Close active window |
 
 The idle timer requests a lock after five minutes. Hyprlock displays the clock and current memory usage. Unlock with your account's configured PAM method. Window events play short local tones. Remove the screen_shader setting to turn off the CRT treatment.
+
+## STAXR flight deck
+
+Install Quickshell with QtQuick Layouts, WirePlumber (wpctl), and brightnessctl alongside the desktop dependencies. The Hyprland profile starts the flight deck at login. After copying the profile into an existing session, run `qs -c staxr` to open it immediately.
+
+Click a workspace number to switch. CPU and RAM gauges show sampled utilization. Drag around the VOL or LUX arc and release to apply a percentage. A dash indicates an unavailable device or control. Brightness uses the device selected by brightnessctl and requires the usual user access to that backlight.

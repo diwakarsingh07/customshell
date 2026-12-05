@@ -1,0 +1,57 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Io
+import Quickshell.Hyprland
+
+ShellRoot {
+    PanelWindow {
+        anchors { top: true; left: true; right: true }
+        implicitHeight: 68
+        color: "#ef07141d"
+        property var sample: ({})
+        Process {
+            id: probe
+            command: ["python3", Qt.resolvedUrl("status.py").toString().replace(/^file:\/\//, "")]
+            stdout: SplitParser { onRead: line => sample = JSON.parse(line) }
+        }
+        Timer { interval: 1000; running: true; repeat: true; triggeredOnStart: true; onTriggered: probe.running = true }
+        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: "#348695" }
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 18
+            anchors.rightMargin: 18
+            spacing: 12
+            Text { text: "STAXR"; font.family: "monospace"; font.bold: true; font.pixelSize: 22; font.letterSpacing: 3; color: "#8af7ff" }
+            Repeater {
+                model: 5
+                Rectangle {
+                    required property int index
+                    property bool active: Hyprland.focusedWorkspace?.id === index + 1
+                    implicitWidth: 26; implicitHeight: 28
+                    color: active ? "#19424d" : "transparent"
+                    Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 2; color: active ? "#65f6ff" : "#22404c" }
+                    Text { anchors.centerIn: parent; text: parent.index + 1; color: "#afdfeb"; font.family: "monospace" }
+                    MouseArea { anchors.fill: parent; onClicked: Hyprland.dispatch("workspace " + (index + 1)) }
+                }
+            }
+            Item { Layout.fillWidth: true }
+            Repeater {
+                model: ["CPU", "RAM", "VOL", "LUX"]
+                Meter {
+                    required property string modelData
+                    label: modelData
+                    reading: sample[modelData] ?? -1
+                    adjustable: modelData === "VOL" || modelData === "LUX"
+                    onSetLevel: value => {
+                        if (modelData === "VOL")
+                            Quickshell.execDetached(["wpctl","set-volume","@DEFAULT_AUDIO_SINK@",value + "%"])
+                        else
+                            Quickshell.execDetached(["brightnessctl","set",Math.max(1,value) + "%"])
+                    }
+                }
+            }
+            Text { text: sample.time ?? "--:--"; font.family: "monospace"; color: "#d6faff"; font.pixelSize: 17 }
+        }
+    }
+}
