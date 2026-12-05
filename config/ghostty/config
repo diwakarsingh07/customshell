@@ -1,0 +1,7 @@
+background = #08131d
+foreground = #d9f4ff
+background-opacity = 0.89
+cursor-color = #51f5ff
+window-padding-x = 12
+window-padding-y = 10
+custom-shader = trail.glsl

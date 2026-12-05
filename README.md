@@ -1,0 +1,29 @@
+# CustomShell
+
+A standalone STAXR desktop profile for Arch Linux. This release targets the Hyprland 0.50 hyprlang configuration format and swww. Use a Ghostty build that exposes the cursor uniforms used by the bundled GLSL shader.
+
+## Try the profile
+
+Start with a fresh test user in an Arch VM with graphics acceleration. Install Hyprland, hypridle, hyprlock, Wayland-enabled Rofi, Ghostty, swww, PipeWire (including pw-play), WirePlumber, Python 3, btop, fastfetch, cava and yazi. For Yazi previews, install chafa and the preview helpers for your file formats. CAVA uses its detected audio backend; choose the playback monitor in its input configuration if your system defaults to a microphone.
+
+From the repository root, run the following in the test user's shell. Copying the profile can replace existing configuration files.
+
+```sh
+mkdir -p ~/.config
+cp -R config/. ~/.config/
+```
+
+Log into a Hyprland session. The Super key is usually the Windows key.
+
+| Shortcut | Action |
+| --- | --- |
+| Super + Space | Application launcher |
+| Super + Enter | Ghostty terminal |
+| Super + E | Yazi file browser |
+| Super + B / V / I | btop / CAVA / fastfetch |
+| Super + L | Lock session |
+| Super + 1–9 | Change workspace and crossfade between two bundled wallpapers |
+| Super + Shift + 1–9 | Move window to workspace |
+| Super + Q | Close active window |
+
+The idle timer requests a lock after five minutes. Hyprlock displays the clock and current memory usage. Unlock with your account's configured PAM method. Window events play short local tones. Remove the screen_shader setting to turn off the CRT treatment.
