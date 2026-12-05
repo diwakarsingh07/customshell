@@ -8,7 +8,7 @@ ShellRoot {
     PanelWindow {
         anchors { top: true; left: true; right: true }
         implicitHeight: 68
-        color: "#ef07141d"
+        color: "transparent"
         property var sample: ({})
         Process {
             id: probe
@@ -16,13 +16,35 @@ ShellRoot {
             stdout: SplitParser { onRead: line => sample = JSON.parse(line) }
         }
         Timer { interval: 1000; running: true; repeat: true; triggeredOnStart: true; onTriggered: probe.running = true }
-        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: "#348695" }
+        Canvas {
+            anchors.fill: parent
+            onPaint: {
+                const c = getContext("2d")
+                c.clearRect(0, 0, width, height)
+                function plate(points) {
+                    c.beginPath()
+                    c.moveTo(points[0], points[1])
+                    for (let i = 2; i < points.length; i += 2) c.lineTo(points[i], points[i+1])
+                    c.closePath()
+                    c.fillStyle = "#0c1b25"
+                    c.fill()
+                    c.strokeStyle = "#48747d"
+                    c.stroke()
+                }
+                if (width > 820) {
+                    plate([0,0,548,0,548,37,520,65,14,65,0,51])
+                    plate([width-236,0,width,0,width,52,width-14,65,width-214,65,width-236,43])
+                } else plate([0,0,width,0,width,54,width-12,66,12,66,0,54])
+                c.fillStyle = "#ff795d"
+                c.fillRect(18, 61, 66, 3)
+            }
+        }
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 18
             anchors.rightMargin: 18
             spacing: 12
-            Text { text: "STAXR"; font.family: "monospace"; font.bold: true; font.pixelSize: 22; font.letterSpacing: 3; color: "#8af7ff" }
+            Text { text: "STAXR"; font.family: "monospace"; font.bold: true; font.pixelSize: 22; font.italic: true; font.letterSpacing: 2; color: "#8af7ff" }
             Repeater {
                 model: 5
                 Rectangle {
