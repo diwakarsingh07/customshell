@@ -33,3 +33,9 @@ The idle timer requests a lock after five minutes. Hyprlock displays the clock a
 Install Quickshell with QtQuick Layouts, WirePlumber (wpctl), and brightnessctl alongside the desktop dependencies. The Hyprland profile starts the flight deck at login. After copying the profile into an existing session, run `qs -c staxr` to open it immediately.
 
 Click a workspace number to switch. CPU and RAM gauges show sampled utilization. Drag around the VOL or LUX arc and release to apply a percentage. A dash indicates an unavailable device or control. Brightness uses the device selected by brightnessctl and requires the usual user access to that backlight.
+
+### Corner HUD
+
+The expandable **DECK [+]** tab in the lower-right corner opens six shortcuts for applications, a terminal, files, telemetry, the audio spectrum and session locking. Selecting an action folds the deck away. On wider panels, segmented CPU and RAM bars sit beside the workspace controls. Compact panels retain the circular telemetry layout.
+
+The game-style telemetry and corner shortcuts draw inspiration from [CyberArch-Shell](https://github.com/ARCANGEL0/CyberArch-Shell).

@@ -35,9 +35,33 @@ ShellRoot {
                     MouseArea { anchors.fill: parent; onClicked: Hyprland.dispatch("workspace " + (index + 1)) }
                 }
             }
+            Column {
+                visible: parent.width > 760
+                spacing: 5
+                Repeater {
+                    model: ["CPU", "RAM"]
+                    Row {
+                        required property string modelData
+                        property int usage: sample[modelData] ?? -1
+                        spacing: 3
+                        Text { text: modelData; color: "#b7d3dc"; font.family: "monospace"; font.pixelSize: 10; width: 28 }
+                        Repeater {
+                            model: 16
+                            Rectangle {
+                                required property int index
+                                width: 5; height: 9
+                                rotation: 10
+                                color: index < Math.ceil(parent.usage * 0.16)
+                                       ? (parent.modelData === "CPU" ? "#ff776c" : "#4de3ed") : "#253d49"
+                            }
+                        }
+                        Text { text: usage < 0 ? "—" : usage + "%"; color: "#b7d3dc"; font.pixelSize: 10 }
+                    }
+                }
+            }
             Item { Layout.fillWidth: true }
             Repeater {
-                model: ["CPU", "RAM", "VOL", "LUX"]
+                model: parent.width > 760 ? ["VOL", "LUX"] : ["CPU", "RAM", "VOL", "LUX"]
                 Meter {
                     required property string modelData
                     label: modelData
@@ -54,4 +78,5 @@ ShellRoot {
             Text { text: sample.time ?? "--:--"; font.family: "monospace"; color: "#d6faff"; font.pixelSize: 17 }
         }
     }
+    CommandDock {}
 }
